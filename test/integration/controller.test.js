@@ -13,6 +13,7 @@ const {
 } = require("../helpers/fake-window.js");
 
 require("../../src/controller.uc.js");
+const theme = require("../../theme.json");
 
 async function setupWithProfiles(options = {}) {
   const h = setupIntegration(options);
@@ -78,7 +79,7 @@ test("show mounts overlay, migrates theme, loads profiles/settings/avatars and r
   assert.equal(render.state.loading, false);
   assert.equal(render.state.error, null);
   assert.equal(render.state.currentProfileId, h.zen.id);
-  assert.equal(render.state.version, "1.0.0");
+  assert.equal(render.state.version, theme.version);
   assert.equal(render.state.profiles.length, 2);
 
   const zenModel = render.state.profiles.find((profile) => profile.id === h.zen.id);
@@ -362,7 +363,7 @@ test("settings open/back/theme/folder/URL handlers are wired to state and servic
   assert.equal(render.container, h.ui.calls.overlayCreates[0].content);
   assert.equal(render.state.theme, "system");
   assert.equal(render.state.settingsDir, h.zen.ctx.appDataDir);
-  assert.equal(render.state.version, "1.0.0");
+  assert.equal(render.state.version, theme.version);
   assert.equal(render.state.platform, "macos");
   for (const name of ["onThemeChange", "onOpenFolder", "onBack", "onOpenUrl"]) {
     assert.equal(typeof render.handlers[name], "function", `${name} handler`);
