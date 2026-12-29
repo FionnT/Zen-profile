@@ -1,6 +1,7 @@
 (function (root) {
   const ZP = root.ZenProfile = root.ZenProfile || {};
-  const ns = ZP.core = ZP.core || {};
+  const core = ZP.core = ZP.core || {};
+  const ns = core.paths = core.paths || {};
 
   function separatorFor(platform) {
     return platform === "windows" ? "\\" : "/";

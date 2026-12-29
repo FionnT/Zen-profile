@@ -1,6 +1,7 @@
 (function (root) {
   const ZP = root.ZenProfile = root.ZenProfile || {};
-  const ns = ZP.core = ZP.core || {};
+  const core = ZP.core = ZP.core || {};
+  const ns = core.settingsStore = core.settingsStore || {};
 
   function isPlainObject(value) {
     return value !== null && typeof value === "object" && !Array.isArray(value);

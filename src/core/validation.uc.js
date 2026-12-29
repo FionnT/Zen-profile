@@ -1,6 +1,7 @@
 (function (root) {
   const ZP = root.ZenProfile = root.ZenProfile || {};
-  const ns = ZP.core = ZP.core || {};
+  const core = ZP.core = ZP.core || {};
+  const ns = core.validation = core.validation || {};
 
   function validateProfileName(name) {
     const trimmed = name === null || name === undefined ? "" : String(name).trim();

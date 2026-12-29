@@ -1,6 +1,7 @@
 (function (root) {
   const ZP = root.ZenProfile = root.ZenProfile || {};
-  const ns = ZP.core = ZP.core || {};
+  const core = ZP.core = ZP.core || {};
+  const ns = core.launchArgs = core.launchArgs || {};
 
   function tokenizeArgs(str) {
     if (str === null || str === undefined) return [];
