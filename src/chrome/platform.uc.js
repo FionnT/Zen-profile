@@ -112,11 +112,14 @@
     const opts = { platform: platformName, home, env };
     const corePaths = ZP.core && ZP.core.paths;
 
+    const pjoin = (...parts) =>
+      corePaths ? corePaths.joinPath(platformName, ...parts) : joinPath(...parts);
+
     let zenConfigDir;
     if (platformName === "linux") {
-      const xdgBase = env.XDG_CONFIG_HOME || joinPath("linux", home, ".config");
-      const xdg = joinPath("linux", xdgBase, "zen");
-      const legacy = joinPath("linux", home, ".zen");
+      const xdgBase = env.XDG_CONFIG_HOME || pjoin(home, ".config");
+      const xdg = pjoin(xdgBase, "zen");
+      const legacy = pjoin(home, ".zen");
       if (await exists(xdg)) {
         zenConfigDir = xdg;
       } else if (await exists(legacy)) {
@@ -223,8 +226,6 @@
       arguments: plan.arguments || [],
       environment: plan.environment || {},
       environmentAppend: true,
-      stdin: "ignore",
-      stdout: "ignore",
       stderr: "ignore",
     });
   }

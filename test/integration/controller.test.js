@@ -530,6 +530,31 @@ test("keyboard shortcuts toggle overlay, gate modal/settings by view, and handle
   assert.equal(event.defaultPrevented, false);
 });
 
+test("keyboard shortcuts ignore editable targets so inline rename can cancel", async () => {
+  const h = await setupWithProfiles();
+  await h.controller.show();
+  const input = { tagName: "INPUT" };
+
+  let event = dispatchKey(h.win, { key: "Escape", code: "Escape", target: input });
+  assert.equal(event.defaultPrevented, false);
+  assert.equal(event.propagationStopped, false);
+  assert.equal(h.controller.isOpen(), true);
+
+  event = dispatchKey(h.win, {
+    key: "n",
+    code: "KeyN",
+    metaKey: true,
+    target: input,
+  });
+  assert.equal(event.defaultPrevented, false);
+  assert.equal(h.ui.calls.modalCreates.length, 0);
+
+  // A non-editable target still gets the normal Escape behavior.
+  event = dispatchKey(h.win, { key: "Escape", code: "Escape" });
+  assert.equal(event.defaultPrevented, true);
+  assert.equal(h.controller.isOpen(), false);
+});
+
 test("destroy removes window/media/pref listeners, closes modal, and unmounts overlay idempotently", async () => {
   const h = await setupWithProfiles();
   await h.controller.show();

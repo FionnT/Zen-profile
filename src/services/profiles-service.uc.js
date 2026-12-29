@@ -118,6 +118,16 @@
         throw new Error("Zen's profile list changed on disk. Restart Zen and try again.");
       }
 
+      const profileCountBefore = (() => {
+        try {
+          return typeof service.profileCount === "number"
+            ? service.profileCount
+            : readProfiles(service, ctx).length;
+        } catch (error) {
+          return existing.length;
+        }
+      })();
+
       let profile;
       try {
         profile = service.createProfile(null, trimmed, "zen-profile");
@@ -126,6 +136,24 @@
       }
       if (!profile) {
         throw new Error("Failed to create profile: profile service returned no profile.");
+      }
+
+      // nsIToolkitProfileService.createProfile returns an existing profile when
+      // a profile with the same name already exists. Detect that raced duplicate
+      // by checking that the in-memory profile count actually increased.
+      const profileCountAfter = (() => {
+        try {
+          return typeof service.profileCount === "number"
+            ? service.profileCount
+            : readProfiles(service, ctx).length;
+        } catch (error) {
+          return profileCountBefore + 1;
+        }
+      })();
+      if (profileCountAfter <= profileCountBefore) {
+        const existingName =
+          profile && profile.name ? String(profile.name) : trimmed;
+        throw new Error(`A profile named "${existingName}" already exists.`);
       }
 
       try {
@@ -146,12 +174,7 @@
         }
       }
 
-      const entry = toProfileEntry(profile, service, ctx);
-      const raced = existing.find((item) => item.absolutePath === entry.absolutePath);
-      if (raced) {
-        throw new Error(`A profile named "${entry.canonicalName}" already exists.`);
-      }
-      return entry;
+      return toProfileEntry(profile, service, ctx);
     }
 
     return {

@@ -345,6 +345,7 @@ function createFakeWindow(options = {}) {
 
   const win = attachEventMethods({
     document: doc,
+    browsingContext: options.browsingContext || { id: "fake-browsing-context" },
     innerWidth: options.innerWidth || 1024,
     innerHeight: options.innerHeight || 768,
     gBrowser: options.gBrowser !== undefined ? options.gBrowser : {},
@@ -393,6 +394,7 @@ function dispatchKey(win, init = {}) {
     ctrlKey: Boolean(init.ctrlKey),
     metaKey: Boolean(init.metaKey),
     repeat: Boolean(init.repeat),
+    target: init.target || null,
     defaultPrevented: false,
     propagationStopped: false,
     preventDefault() {

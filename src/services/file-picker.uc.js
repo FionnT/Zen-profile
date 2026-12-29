@@ -10,14 +10,22 @@
   function create(platform) {
     async function pickImage(win) {
       try {
+        const browsingContext = win && win.browsingContext;
+        if (!browsingContext) {
+          throw new Error("window has no browsing context");
+        }
         const picker = platform.Cc["@mozilla.org/filepicker/filepicker;1"].createInstance(
           platform.Ci.nsIFilePicker
         );
-        picker.init(win, "Choose avatar", platform.Ci.nsIFilePicker.modeOpen);
+        picker.init(
+          browsingContext,
+          "Choose avatar",
+          platform.Ci.nsIFilePicker.modeOpen
+        );
         if (typeof picker.appendFilters === "function") {
           picker.appendFilters(platform.Ci.nsIFilePicker.filterImages);
         }
-        const result = await picker.show();
+        const result = await new Promise((resolve) => picker.open(resolve));
         if (result !== platform.Ci.nsIFilePicker.returnOK) {
           return null;
         }

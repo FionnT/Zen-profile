@@ -242,18 +242,21 @@ function createFakePlatform(options = {}) {
         platform.pickerCreateCalls += 1;
         const picker = {
           initCalls: [],
+          openCalls: 0,
           filters: [],
-          init(win, title, mode) {
-            this.initCalls.push({ win, title, mode });
+          init(browsingContext, title, mode) {
+            this.initCalls.push({ browsingContext, title, mode });
           },
           appendFilters(filter) {
             this.filters.push(filter);
           },
-          async show() {
+          open(callback) {
+            this.openCalls += 1;
             if (platform.pickerError) throw platform.pickerError;
-            return platform.pickerResult !== undefined
+            const result = platform.pickerResult !== undefined
               ? platform.pickerResult
               : Ci.nsIFilePicker.returnOK;
+            callback(result);
           },
           get file() {
             return platform.pickerFile;

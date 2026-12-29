@@ -9,12 +9,19 @@
   "use strict";
 
   const ZP = root.ZenProfile = root.ZenProfile || {};
-  const VERSION = "1.0.1";
+  const VERSION = "1.0.2";
 
   function errorMessage(error) {
     if (typeof error === "string") return error;
     if (error && typeof error.message === "string") return error.message;
     return String(error);
+  }
+
+  function isEditableTarget(target) {
+    if (!target) return false;
+    const tag = String(target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return true;
+    return target.isContentEditable === true;
   }
 
   function create(win) {
@@ -360,6 +367,9 @@
       }
 
       if (!overlay) return;
+
+      // Let inputs (inline rename, modal fields) handle their own keys first.
+      if (isEditableTarget(event.target)) return;
 
       if (mod && !event.altKey && isN) {
         if (view === "picker" && !modal) {
