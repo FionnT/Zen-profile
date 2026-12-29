@@ -1,0 +1,56 @@
+[
+  {
+    "type": "checkbox",
+    "label": "Show profile picker on startup",
+    "property": "sine.zen-profile.picker.enabled",
+    "defaultValue": true
+  },
+  {
+    "type": "checkbox",
+    "label": "Close window after launching another profile",
+    "property": "sine.zen-profile.close-window-after-launch",
+    "defaultValue": true
+  },
+  {
+    "type": "dropdown",
+    "label": "Theme",
+    "property": "sine.zen-profile.theme",
+    "defaultValue": "system",
+    "options": [
+      { "value": "system", "label": "System" },
+      { "value": "dark", "label": "Dark" },
+      { "value": "light", "label": "Light" }
+    ]
+  },
+  {
+    "type": "dropdown",
+    "label": "Launch method (macOS)",
+    "property": "sine.zen-profile.launch.mode",
+    "defaultValue": "direct",
+    "options": [
+      { "value": "direct", "label": "Direct executable" },
+      { "value": "open", "label": "macOS open -na" }
+    ]
+  },
+  {
+    "type": "string",
+    "label": "Extra launch arguments",
+    "property": "sine.zen-profile.launch.extra-args",
+    "defaultValue": "",
+    "placeholder": "--new-instance"
+  },
+  {
+    "type": "string",
+    "label": "Custom Zen executable path",
+    "property": "sine.zen-profile.zen.path",
+    "defaultValue": "",
+    "placeholder": "/Applications/Zen.app/Contents/MacOS/zen"
+  },
+  {
+    "type": "string",
+    "label": "Launcher profile name (optional)",
+    "property": "sine.zen-profile.launcher-profile",
+    "defaultValue": "",
+    "placeholder": "Only show the picker in this profile"
+  }
+]

@@ -1,0 +1,154 @@
+{
+  "id": "zen-profile",
+  "name": "Zen Profile",
+  "description": "Replace the Zen start page with a profile picker: launch, create, rename, and customize Zen profiles.",
+  "image": "https://raw.githubusercontent.com/FionnT/Zen-profile/main/assets/store.png",
+  "author": "FionnT",
+  "version": "1.0.0",
+  "createdAt": "2026-12-29",
+  "updatedAt": "2026-12-29T00:00:00.000Z",
+  "homepage": "https://github.com/FionnT/Zen-profile",
+  "readme": "https://raw.githubusercontent.com/FionnT/Zen-profile/main/README.md",
+  "fork": ["zen"],
+  "ai": "yes",
+  "supportsUnload": true,
+  "tags": ["profiles", "launcher", "start page", "chrome", "sine"],
+  "style": {
+    "chrome": "style.css"
+  },
+  "preferences": "preferences.json",
+  "scripts": {
+    "src/core/paths.uc.js": {
+      "name": "Paths",
+      "description": "Cross-platform path helpers.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 10
+    },
+    "src/core/validation.uc.js": {
+      "name": "Validation",
+      "description": "Profile name validation and ID generation.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 11
+    },
+    "src/core/profiles-ini.uc.js": {
+      "name": "profiles.ini parser",
+      "description": "Pure profiles.ini parser.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 12
+    },
+    "src/core/settings-store.uc.js": {
+      "name": "Settings store",
+      "description": "settings.json parsing and serialization with migration.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 13
+    },
+    "src/core/app-config.uc.js": {
+      "name": "App config",
+      "description": "Legacy app_config.json migration.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 14
+    },
+    "src/core/profile-model.uc.js": {
+      "name": "Profile model",
+      "description": "Merges profile data with custom settings.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 15
+    },
+    "src/core/launch-args.uc.js": {
+      "name": "Launch arguments",
+      "description": "Builds cross-platform profile launch commands.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 16
+    },
+    "src/core/theme.uc.js": {
+      "name": "Theme",
+      "description": "Theme preference resolution.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 17
+    },
+    "src/chrome/platform.uc.js": {
+      "name": "Platform",
+      "description": "Privileged browser API wrapper.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 20
+    },
+    "src/services/profiles-service.uc.js": {
+      "name": "Profiles service",
+      "description": "Profile listing and creation via nsIToolkitProfileService.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 30
+    },
+    "src/services/settings.uc.js": {
+      "name": "Settings service",
+      "description": "Persistent settings, tokens, and migration.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 31
+    },
+    "src/services/avatars.uc.js": {
+      "name": "Avatars service",
+      "description": "Avatar selection, storage, and loading.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 32
+    },
+    "src/services/file-picker.uc.js": {
+      "name": "File picker service",
+      "description": "Native image file picker.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 33
+    },
+    "src/services/launcher.uc.js": {
+      "name": "Launcher service",
+      "description": "Spawns Zen with another profile and handles loop suppression.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 34
+    },
+    "src/ui/icons.uc.js": {
+      "name": "Icons",
+      "description": "Inline SVG icons.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 40
+    },
+    "src/ui/overlay.uc.js": {
+      "name": "Overlay",
+      "description": "Start-page overlay host.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 41
+    },
+    "src/ui/profile-card.uc.js": {
+      "name": "Profile card",
+      "description": "Profile card component.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 42
+    },
+    "src/ui/picker-view.uc.js": {
+      "name": "Picker view",
+      "description": "Profile grid, empty, error, and loading states.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 43
+    },
+    "src/ui/new-profile-modal.uc.js": {
+      "name": "New profile modal",
+      "description": "Create-profile dialog.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 44
+    },
+    "src/ui/settings-view.uc.js": {
+      "name": "Settings view",
+      "description": "Settings and about page.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 45
+    },
+    "src/controller.uc.js": {
+      "name": "Controller",
+      "description": "Wires views, services, and user actions.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 50
+    },
+    "src/bootstrap.uc.js": {
+      "name": "Bootstrap",
+      "description": "Startup gate and lifecycle.",
+      "include": ["chrome://browser/content/browser.xhtml"],
+      "loadOrder": 60
+    }
+  }
+}
