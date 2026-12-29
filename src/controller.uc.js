@@ -125,6 +125,7 @@
       } catch (err) {
         error = errorMessage(err);
         profiles = [];
+        currentProfileId = null;
       } finally {
         loading = false;
       }
