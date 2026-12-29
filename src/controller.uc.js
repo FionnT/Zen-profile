@@ -9,7 +9,7 @@
   "use strict";
 
   const ZP = root.ZenProfile = root.ZenProfile || {};
-  const VERSION = "1.0.0";
+  const VERSION = "1.0.1";
 
   function errorMessage(error) {
     if (typeof error === "string") return error;
