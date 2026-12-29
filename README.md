@@ -7,6 +7,7 @@ Zen Profile opens a full content-area profile picker when Zen starts, so you can
 ## Features
 
 - Full content-area profile picker overlay on startup
+- **Profiles menu** in the menubar listing every profile with its avatar and display name, plus New Profile, Open Profile Picker, and Settings actions
 - **Continue with current profile** in one click, or dismiss with `Esc`
 - **Launch another profile** in a new Zen process
 - **Create profiles** from a dialog (name validation and duplicate checks included)
@@ -87,7 +88,9 @@ Zen Profile is a set of classic Sine `.uc.js` scripts that share a single `windo
 - **UI** (`src/ui/`) — the `#zen-profile-overlay` overlay, profile cards, picker view, create-profile modal, and settings view.
 - **Controller and bootstrap** (`src/controller.uc.js`, `src/bootstrap.uc.js`) — the controller wires views to services and handles shortcuts; the bootstrap waits for Zen startup, claims a one-shot per-process startup slot, checks preferences, the launcher profile, and suppression, then opens the picker.
 
-`style.css` contains all overlay styles, scoped under `#zen-profile-overlay` so Zen's own chrome is untouched.
+`style.css` contains all overlay styles, scoped under `#zen-profile-overlay` so Zen's own chrome is untouched. The mod also unhides and populates Zen's built-in `#profiles-menu` (normally disabled by `browser.profiles.enabled=false`) with the profile list and actions.
+
+Launching a profile from the Profiles menu opens it without closing the current window, so you can keep multiple profile windows open side by side. Each running profile is a separate Zen process, so macOS shows one Dock tile per open profile.
 
 ## Development
 

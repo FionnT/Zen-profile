@@ -628,3 +628,30 @@ test("service failures in rename, avatar, settings folder and URL handlers are r
 
   assert.equal(logs.length, 4);
 });
+
+test("controller creates Profiles menu hooks and routes menu actions", async () => {
+  const h = await setupWithProfiles();
+  assert.equal(h.ui.calls.profileMenus.length, 1);
+  const menu = h.ui.calls.profileMenus[0];
+  assert.equal(menu.win, h.win);
+
+  await menu.hooks.showNewProfile();
+  assert.equal(h.ui.calls.modalCreates.length, 1);
+  assert.equal(h.controller.getView(), "picker");
+
+  await menu.hooks.showSettings();
+  assert.equal(h.controller.getView(), "settings");
+
+  await menu.hooks.showPicker();
+  assert.equal(h.controller.isOpen(), true);
+
+  const work = workModelOf(h);
+  h.platform.seedFile(h.platform.executablePath, "binary");
+  await menu.hooks.launchProfile(work);
+  assert.equal(h.platform.calls.spawn.length, 1);
+  assert.equal(h.platform.calls.spawn[0].arguments.includes("Work"), true);
+  assert.equal(h.win.closeCalls, 0);
+
+  h.controller.destroy();
+  assert.equal(h.ui.calls.profileMenuDestroys, 1);
+});

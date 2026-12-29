@@ -9,7 +9,7 @@
   "use strict";
 
   const ZP = root.ZenProfile = root.ZenProfile || {};
-  const VERSION = "1.0.3";
+  const VERSION = "1.1.0";
 
   function errorMessage(error) {
     if (typeof error === "string") return error;
@@ -43,6 +43,7 @@
     let settingsDir = "";
     let platformName = "unknown";
     let showingPromise = null;
+    let profileMenu = null;
 
     const mediaQuery = typeof win.matchMedia === "function"
       ? win.matchMedia("(prefers-color-scheme: dark)")
@@ -293,6 +294,33 @@
       }
     }
 
+    async function showNewProfile() {
+      try {
+        await show();
+        openNewProfileModal();
+      } catch (err) {
+        reportError(errorMessage(err));
+      }
+    }
+
+    async function showSettings() {
+      try {
+        await show();
+        await openSettings();
+      } catch (err) {
+        reportError(errorMessage(err));
+      }
+    }
+
+    async function launchProfileFromMenu(profile) {
+      if (!profile) return;
+      try {
+        await services.launcher.launchProfile(profile);
+      } catch (err) {
+        reportError(errorMessage(err));
+      }
+    }
+
     function dismiss() {
       closeModal();
       if (overlay) {
@@ -427,6 +455,23 @@
       // Pref observers are optional.
     }
 
+    try {
+      if (ui && ui.profileMenu && typeof ui.profileMenu.create === "function") {
+        profileMenu = ui.profileMenu.create(win, {
+          showPicker: function () {
+            show().catch(function (err) {
+              reportError(errorMessage(err));
+            });
+          },
+          showNewProfile: showNewProfile,
+          showSettings: showSettings,
+          launchProfile: launchProfileFromMenu,
+        });
+      }
+    } catch (err) {
+      console.error("[Zen Profile] Failed to create Profiles menu:", err);
+    }
+
     win.addEventListener("keydown", handleKeydown, true);
     if (mediaQuery) {
       if (typeof mediaQuery.addEventListener === "function") {
@@ -441,6 +486,14 @@
       destroyed = true;
       closeModal();
       dismiss();
+      if (profileMenu) {
+        try {
+          profileMenu.destroy();
+        } catch {
+          // Already gone.
+        }
+        profileMenu = null;
+      }
       win.removeEventListener("keydown", handleKeydown, true);
       if (mediaQuery) {
         if (typeof mediaQuery.removeEventListener === "function") {
@@ -461,10 +514,13 @@
 
     return {
       show,
+      showNewProfile,
+      showSettings,
       dismiss,
       destroy,
       isOpen: () => Boolean(overlay),
       getView: () => view,
+      refreshProfileMenu: () => (profileMenu ? profileMenu.refresh() : Promise.resolve()),
     };
   }
 

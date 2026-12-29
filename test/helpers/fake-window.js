@@ -550,6 +550,8 @@ function createRecordingUI() {
     settingsRenders: [],
     modalCreates: [],
     modalDestroys: [],
+    profileMenus: [],
+    profileMenuDestroys: 0,
   };
 
   const ui = {
@@ -632,6 +634,25 @@ function createRecordingUI() {
     profileCard: {
       createProfileCard() {
         return createFakeElement("div");
+      },
+    },
+    profileMenu: {
+      create(win, hooks) {
+        const menu = {
+          win,
+          hooks,
+          refreshCalls: 0,
+          destroyCalls: 0,
+          refresh: async function () {
+            this.refreshCalls += 1;
+          },
+          destroy: function () {
+            this.destroyCalls += 1;
+            calls.profileMenuDestroys += 1;
+          },
+        };
+        calls.profileMenus.push(menu);
+        return menu;
       },
     },
     icons: {
