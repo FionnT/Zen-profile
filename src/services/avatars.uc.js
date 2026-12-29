@@ -104,6 +104,22 @@
       }
     }
 
+    async function findConventionalAvatar(profileId) {
+      const folder = core.paths.basename(profileId);
+      if (!folder) return null;
+      try {
+        const ctx = await platform.getPathContext();
+        for (const ext of ["png", "jpg", "jpeg", "webp"]) {
+          const filename = `${folder}.${ext}`;
+          const path = platform.joinPath(ctx.avatarsDir, filename);
+          if (await platform.exists(path)) return filename;
+        }
+      } catch (error) {
+        return null;
+      }
+      return null;
+    }
+
     async function removeAvatar(profileId) {
       const settings = requireService("settings");
       let filename = null;
@@ -113,6 +129,9 @@
         filename = entry && entry.avatar ? entry.avatar : null;
       } catch (error) {
         filename = null;
+      }
+      if (!filename) {
+        filename = await findConventionalAvatar(profileId);
       }
 
       await settings.removeAvatar(profileId);
@@ -137,8 +156,12 @@
       return Promise.all(
         list.map(async (profile) => {
           if (!profile) return profile;
-          const avatar = profile.avatar
-            ? await loadAvatarDataUrl(profile.avatar)
+          let filename = profile.avatar || null;
+          if (!filename) {
+            filename = await findConventionalAvatar(profile.id);
+          }
+          const avatar = filename
+            ? await loadAvatarDataUrl(filename)
             : null;
           return Object.assign({}, profile, { avatar: avatar });
         })

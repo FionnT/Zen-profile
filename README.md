@@ -61,7 +61,7 @@ Zen Profile reuses the old Tauri app's data directory, so existing custom names,
 | Windows | `%APPDATA%\zen-profile` |
 | Linux | `${XDG_CONFIG_HOME:-~/.config}/zen-profile` |
 
-The mod reads and writes the same `settings.json` (including the legacy flat formats), `avatars/` folder, and `app_config.json` (used once to migrate the theme if the theme preference has not been set). Old launch-at-login behavior is dropped; the mod does not register itself to start with the OS.
+The mod reads and writes the same `settings.json` (including the legacy flat formats), `avatars/` folder, and `app_config.json` (used once to migrate the theme if the theme preference has not been set). If a profile has no avatar mapping in `settings.json`, it also falls back to the legacy `<profile-folder>.<ext>` file in `avatars/`. Old launch-at-login behavior is dropped; the mod does not register itself to start with the OS.
 
 ## Preferences
 

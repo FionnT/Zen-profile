@@ -183,3 +183,40 @@ test("createProfile rejects when the service returns a raced existing profile", 
     { message: 'A profile named "Zen" already exists.' }
   );
 });
+
+test("listProfiles QueryInterfaces nsISimpleEnumerator entries to nsIToolkitProfile", async () => {
+  const platform = createFakePlatform();
+  const ctx = await platform.getPathContext();
+  const existingPath = platform.joinPath(ctx.zenConfigDir, "Profiles", "ab12cd34.zen");
+  const real = platform.addProfile("Work", existingPath);
+  platform.profileService._profiles = [
+    {
+      QueryInterface(iface) {
+        assert.equal(iface, platform.Ci.nsIToolkitProfile);
+        return real;
+      },
+    },
+  ];
+  platform.profileService.currentProfile = {
+    QueryInterface(iface) {
+      assert.equal(iface, platform.Ci.nsIToolkitProfile);
+      return real;
+    },
+  };
+  platform.profileService.defaultProfile = {
+    QueryInterface(iface) {
+      assert.equal(iface, platform.Ci.nsIToolkitProfile);
+      return real;
+    },
+  };
+
+  const service = profilesService.create(platform, core);
+  const profiles = await service.listProfiles();
+
+  assert.equal(profiles.length, 1);
+  assert.equal(profiles[0].canonicalName, "Work");
+  assert.equal(profiles[0].id, "Profiles/ab12cd34.zen");
+  assert.equal(profiles[0].absolutePath, existingPath);
+  assert.equal(profiles[0].isCurrent, true);
+  assert.equal(profiles[0].isDefault, true);
+});

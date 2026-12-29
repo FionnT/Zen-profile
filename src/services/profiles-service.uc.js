@@ -10,9 +10,23 @@
   const ns = ZP.services = ZP.services || {};
 
   function create(platform, core) {
+    function toToolkitProfile(profile) {
+      if (!profile) return null;
+      try {
+        const iface = platform.Ci && platform.Ci.nsIToolkitProfile;
+        if (iface && typeof profile.QueryInterface === "function") {
+          return profile.QueryInterface(iface);
+        }
+      } catch (error) {
+        // Fall through to using the object directly (fake/plain objects in tests).
+      }
+      return profile;
+    }
+
     function rootPathOf(profile) {
       try {
-        return profile && profile.rootDir ? String(profile.rootDir.path || "") : "";
+        const resolved = toToolkitProfile(profile);
+        return resolved && resolved.rootDir ? String(resolved.rootDir.path || "") : "";
       } catch (error) {
         return "";
       }
@@ -43,9 +57,10 @@
     }
 
     function toProfileEntry(profile, service, ctx) {
-      const rootPath = rootPathOf(profile);
-      const canonicalName = profile && profile.name !== null && profile.name !== undefined
-        ? String(profile.name)
+      const resolved = toToolkitProfile(profile);
+      const rootPath = rootPathOf(resolved);
+      const canonicalName = resolved && resolved.name !== null && resolved.name !== undefined
+        ? String(resolved.name)
         : "";
       const id = core.paths.profileIdFromPath(rootPath, ctx.zenConfigDir);
       return {
@@ -65,7 +80,7 @@
 
       if (typeof enumerator.hasMoreElements === "function" && typeof enumerator.getNext === "function") {
         while (enumerator.hasMoreElements()) {
-          const profile = enumerator.getNext();
+          const profile = toToolkitProfile(enumerator.getNext());
           if (!profile) continue;
           entries.push(toProfileEntry(profile, service, ctx));
         }
@@ -73,7 +88,8 @@
       }
 
       if (Array.isArray(enumerator)) {
-        for (const profile of enumerator) {
+        for (const rawProfile of enumerator) {
+          const profile = toToolkitProfile(rawProfile);
           if (!profile) continue;
           entries.push(toProfileEntry(profile, service, ctx));
         }
@@ -130,7 +146,7 @@
 
       let profile;
       try {
-        profile = service.createProfile(null, trimmed, "zen-profile");
+        profile = toToolkitProfile(service.createProfile(null, trimmed, "zen-profile"));
       } catch (error) {
         throw new Error(`Failed to create profile: ${error.message || error}`);
       }

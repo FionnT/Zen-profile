@@ -65,6 +65,7 @@ function createFakePlatform(options = {}) {
       returnReplace: 2,
     },
     nsIFile: { __name: "nsIFile" },
+    nsIToolkitProfile: { __name: "nsIToolkitProfile" },
   };
 
   const platform = {

@@ -4,9 +4,9 @@
   "description": "Replace the Zen start page with a profile picker: launch, create, rename, and customize Zen profiles.",
   "image": "https://raw.githubusercontent.com/FionnT/Zen-profile/main/assets/store.png",
   "author": "FionnT",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "createdAt": "2026-12-29",
-  "updatedAt": "2026-12-29T14:44:44.914Z",
+  "updatedAt": "2026-12-29T14:55:02.547Z",
   "homepage": "https://github.com/FionnT/Zen-profile",
   "readme": "https://raw.githubusercontent.com/FionnT/Zen-profile/main/README.md",
   "fork": [

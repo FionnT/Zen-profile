@@ -163,3 +163,42 @@ test("loadAllAvatars replaces filenames with data URLs or null", async () => {
   assert.equal(result[1].avatar, null);
   assert.equal(result[2].avatar, null);
 });
+
+test("loadAllAvatars falls back to legacy <profileFolder>.<ext> files when settings has no avatar", async () => {
+  const platform = createFakePlatform();
+  const ctx = await platform.getPathContext();
+  const avatars = avatarsService.create(platform, core, {
+    settings: settingsService.create(platform, core),
+    filePicker: { pickImage: async () => null },
+  });
+  const bytes = Buffer.from("legacy-work");
+  platform.seedFile(platform.joinPath(ctx.avatarsDir, "ab12cd34.zen.jpg"), bytes);
+
+  const result = await avatars.loadAllAvatars([
+    { id: "Profiles/ab12cd34.zen", avatar: null },
+    { id: "Profiles/missing", avatar: null },
+  ]);
+
+  assert.equal(
+    result[0].avatar,
+    `data:image/jpeg;base64,${bytes.toString("base64")}`
+  );
+  assert.equal(result[1].avatar, null);
+});
+
+test("removeAvatar also deletes a legacy conventional avatar file when settings has no mapping", async () => {
+  const platform = createFakePlatform();
+  const ctx = await platform.getPathContext();
+  const profileId = "Profiles/ab12cd34.zen";
+  const avatarPath = platform.joinPath(ctx.avatarsDir, "ab12cd34.zen.png");
+  platform.seedFile(avatarPath, "legacy-bytes");
+  const settings = settingsService.create(platform, core);
+  const avatars = avatarsService.create(platform, core, {
+    settings,
+    filePicker: { pickImage: async () => null },
+  });
+
+  assert.equal(await avatars.removeAvatar(profileId), null);
+  assert.equal(platform.hasFile(avatarPath), false);
+  assert.ok(platform.calls.remove.includes(avatarPath));
+});
